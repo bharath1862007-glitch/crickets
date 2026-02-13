@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Game - Browser Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main game container -->
+    <div class="game-container">
+        <!-- Game header -->
+        <header class="game-header">
+            <h1>🏏 Cricket Game</h1>
+            <p class="subtitle">Hit the ball and score runs!</p>
+        </header>
+
+        <!-- Scoreboard section -->
+        <section class="scoreboard">
+            <div class="score-item">
+                <span class="label">Score:</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <div class="score-item">
+                <span class="label">Balls:</span>
+                <span class="value" id="balls">0/6</span>
+            </div>
+            <div class="score-item">
+                <span class="label">Wickets:</span>
+                <span class="value" id="wickets">0/1</span>
+            </div>
+        </section>
+
+        <!-- Last ball result display -->
+        <div class="result-display" id="resultDisplay">
+            <p id="resultText">Press Hit to start!</p>
+        </div>
+
+        <!-- Game controls -->
+        <section class="controls">
+            <button class="btn btn-hit" id="hitButton">Hit!</button>
+            <button class="btn btn-restart" id="restartButton" style="display: none;">Restart Game</button>
+        </section>
+
+        <!-- Game over message -->
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2>Game Over!</h2>
+            <p id="finalScoreText"></p>
+        </div>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

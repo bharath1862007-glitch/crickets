@@ -1,0 +1,153 @@
+// Game state variables
+let score = 0;           // Total runs scored
+let ballsFaced = 0;      // Number of balls played
+let wickets = 0;         // Number of wickets lost
+let gameActive = true;   // Is the game currently active?
+
+// Maximum values
+const MAX_BALLS = 6;
+const MAX_WICKETS = 1;
+
+// Get references to DOM elements
+const scoreElement = document.getElementById('score');
+const ballsElement = document.getElementById('balls');
+const wicketsElement = document.getElementById('wickets');
+const resultDisplay = document.getElementById('resultDisplay');
+const resultText = document.getElementById('resultText');
+const hitButton = document.getElementById('hitButton');
+const restartButton = document.getElementById('restartButton');
+const gameOver = document.getElementById('gameOver');
+const finalScoreText = document.getElementById('finalScoreText');
+
+// Add event listeners
+hitButton.addEventListener('click', playBall);
+restartButton.addEventListener('click', restartGame);
+
+/**
+ * Main function that runs when player clicks "Hit"
+ * Generates random runs, updates game state, and checks for game over
+ */
+function playBall() {
+    // Check if game is still active
+    if (!gameActive) {
+        return;
+    }
+
+    // Generate random runs (0 to 6)
+    const runs = Math.floor(Math.random() * 7);
+    
+    // Increment balls faced
+    ballsFaced++;
+
+    // Check if player is out (runs = 0)
+    if (runs === 0) {
+        wickets++;
+        displayResult(`OUT! 🚫 No runs scored.`, 'out');
+    } else {
+        // Add runs to score
+        score += runs;
+        displayResult(`${runs} ${runs === 1 ? 'Run' : 'Runs'}! 🎉`, 'runs-scored');
+    }
+
+    // Update scoreboard display
+    updateScoreboard();
+
+    // Check if game should end
+    checkGameOver();
+}
+
+/**
+ * Updates the scoreboard display with current game state
+ */
+function updateScoreboard() {
+    scoreElement.textContent = score;
+    ballsElement.textContent = `${ballsFaced}/${MAX_BALLS}`;
+    wicketsElement.textContent = `${wickets}/${MAX_WICKETS}`;
+}
+
+/**
+ * Displays the result of the current ball with animation
+ * @param {string} message - Message to display
+ * @param {string} className - CSS class for styling (runs-scored or out)
+ */
+function displayResult(message, className) {
+    resultText.textContent = message;
+    
+    // Remove previous classes
+    resultDisplay.classList.remove('runs-scored', 'out');
+    
+    // Add new class for animation
+    if (className) {
+        resultDisplay.classList.add(className);
+        
+        // Remove animation class after animation completes
+        setTimeout(() => {
+            resultDisplay.classList.remove(className);
+        }, 300);
+    }
+}
+
+/**
+ * Checks if game should end and handles game over logic
+ */
+function checkGameOver() {
+    // Check if maximum balls reached or wicket lost
+    if (ballsFaced >= MAX_BALLS || wickets >= MAX_WICKETS) {
+        endGame();
+    }
+}
+
+/**
+ * Ends the game and displays final results
+ */
+function endGame() {
+    gameActive = false;
+    
+    // Disable hit button
+    hitButton.disabled = true;
+    
+    // Show restart button
+    restartButton.style.display = 'block';
+    
+    // Build final score message
+    let message = `Final Score: ${score} ${score === 1 ? 'Run' : 'Runs'}\n`;
+    message += `Balls Faced: ${ballsFaced}\n`;
+    
+    // Add reason for game ending
+    if (wickets >= MAX_WICKETS) {
+        message += `You were OUT!`;
+    } else {
+        message += `All ${MAX_BALLS} balls completed!`;
+    }
+    
+    // Display final score
+    finalScoreText.textContent = message;
+    gameOver.style.display = 'block';
+}
+
+/**
+ * Restarts the game by resetting all variables and UI
+ */
+function restartGame() {
+    // Reset game state
+    score = 0;
+    ballsFaced = 0;
+    wickets = 0;
+    gameActive = true;
+    
+    // Reset UI elements
+    updateScoreboard();
+    displayResult('Press Hit to start!');
+    
+    // Hide game over section
+    gameOver.style.display = 'none';
+    
+    // Enable hit button
+    hitButton.disabled = false;
+    
+    // Hide restart button
+    restartButton.style.display = 'none';
+}
+
+// Initialize the game on page load
+updateScoreboard();
